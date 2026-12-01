@@ -47,24 +47,6 @@ Para el roadmap de los productos de AgroLeak se recomienda:
 6. **Experiencia de usuario:** corregir los problemas de la evaluación heurística de la sección 6.3.3 y repetir las sesiones de validación con usuarios que usen el producto desplegado.
 7. **Modelo de negocio:** probar con el segmento corporativo una suscripción por hectárea con hardware en arrendamiento, junto con los planes actuales para productores.
 
-## Video About-the-Team
-
-El video About-the-Team resume el proceso de trabajo del equipo AgroTech durante el ciclo 202620. Muestra las sesiones de planificación y desarrollo, el tablero de Trello, los repositorios en GitHub, la construcción del prototipo físico y la integración del nodo con el Edge API y la nube, con narración en off del proceso. Incluye una retrospectiva grupal y el testimonio de cada integrante sobre las actividades que realizó, los outcomes que logró y las competencias que desarrolló.
-
-| Inicio (hh:mm:ss) | Sección |
-|---|---|
-| 00:00:00 | Presentación del equipo y del proyecto AgroLeak |
-| 00:00:40 | Proceso de trabajo: Sprints, Trello, GitHub y sesiones de trabajo del equipo |
-| 00:02:00 | Retrospectiva grupal: aciertos, dificultades y aprendizajes |
-| 00:05:30 | Testimonio de Meza Tataje, David |
-| 00:06:30 | Testimonio de Flores Manrique, Sebastian |
-| 00:07:30 | Testimonio de Dueñas Canales, Leonardo Manuel |
-| 00:08:30 | Testimonio de Palacios Jauregui, Kalid |
-| 00:09:30 | Testimonio de Ramos Calagua, Sebastian Alexander |
-| 00:10:30 | Cierre |
-
-Video publicado en la carpeta de OneDrive del proyecto: [Videos de AgroLeak](URL_CARPETA_ONEDRIVE). Nombre del archivo: `upc-pre-202620-1asi0572-8725-agroleak-about-the-team-sprint-3.mp4`.
-
 # Bibliografía
 
 ACM/IEEE-CS Joint Task Force on Software Engineering Ethics and Professional Practices. (1999). *Software engineering code of ethics and professional practice* (Versión 5.2). Association for Computing Machinery. https://www.acm.org/code-of-ethics/software-engineering-code
