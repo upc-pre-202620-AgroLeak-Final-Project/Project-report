@@ -1,381 +1,496 @@
 # Capítulo V: Solution UI/UX Design
 
+En este capítulo se presenta la propuesta de experiencia de usuario de AgroLeak para todos sus productos: el Landing Page, la aplicación web, la aplicación móvil y la interfaz física del nodo de sector. La propuesta parte de los User Personas y las User Stories del capítulo III y del Impact Map. Se organiza en las guías de estilo, la arquitectura de información, el diseño del Landing Page, el diseño de las aplicaciones, los prototipos y el diseño del dispositivo IoT.
+
 ## 5.1. Style Guidelines
 
-Las guías de estilo buscan que el productor identifique rápidamente qué ocurre, dónde ocurre y qué puede hacer sin interpretar términos ambiguos. El diseño evita presentar una anomalía de caudal como fuga confirmada o una inferencia visual como diagnóstico definitivo. Cuando existe una acción física disponible, la interfaz muestra primero la evidencia, el modo de actuación y los límites aplicables.
+Las guías de estilo son el repositorio común de decisiones visuales y de interacción del equipo. Su objetivo es que el Ing. Vega y Alexis Alarcón identifiquen rápido qué ocurre, en qué sector ocurre y qué pueden hacer, con los mismos nombres, colores y estados en todos los productos. Los recursos (logo, paleta, tipografía e íconos) se guardan en la carpeta `assets` de cada repositorio y en el archivo de Figma del proyecto.
 
 ### 5.1.1. General Style Guidelines
 
+**Principios de diseño**
 
-| **Principio**             | **Aplicación en AgroLeak**                                                                   |
-|---------------------------|----------------------------------------------------------------------------------------------|
-| Claridad operativa        | Cada pantalla prioriza estado, ubicación, hora y siguiente acción.                           |
-| Seguridad visible         | Las decisiones físicas muestran autorización, interlocks, duración y resultado.              |
-| Evidencia antes de acción | Las alertas incluyen lecturas o imagen, confianza, repetición y regla aplicada.              |
-| Control humano            | El usuario puede elegir MONITOR_ONLY, MANUAL_APPROVAL o SAFE_AUTO_DEMO.                      |
-| Trazabilidad              | Cada evento conserva origen, dispositivo, actor, timestamp y resultado.                      |
-| Uso en campo              | Tipografía legible, objetivos táctiles amplios, contraste alto y estados offline explícitos. |
-| Consistencia              | Web, móvil y dispositivo utilizan los mismos nombres, severidades y estados.                 |
+| Principio | Aplicación en AgroLeak |
+|---|---|
+| Claridad operativa | Cada pantalla muestra primero el estado, el sector, la hora del último dato y la siguiente acción posible. |
+| Evidencia antes de la acción | Una alerta muestra las lecturas o la imagen que la sustentan antes de ofrecer cerrar la válvula o atender la plaga. |
+| Control humano | El usuario elige el modo de operación de cada sector (MONITOR_ONLY, MANUAL o AUTO_SAFE) y solo un usuario autorizado reabre una válvula bloqueada. |
+| Trazabilidad | Cada lectura, comando y alerta muestra su origen, su hora y quién lo atendió. |
+| Uso en campo | Contraste alto, textos de 16 px como mínimo en el móvil y áreas táctiles de 48 px. |
+| Consistencia | Web, móvil y dispositivo usan los términos del Ubiquitous Language: fundo, parcela, sector de riego, caudal, válvula, alerta. |
 
-Identidad visual
-La identidad combina un fondo verde oscuro asociado con el campo y el control, un verde menta para estados activos y un ámbar para advertencias que requieren revisión. El símbolo de gota comunica la relación con el riego; su uso no implica que la marca se limite a fugas, porque se acompaña con referencias visuales a visión artificial y protección del cultivo.
+**Branding.** El logo combina una gota, que representa el riego, con el nombre AgroLeak en tipografía de peso 800. El eslogan es "Protege tu agua. Cuida tu cultivo." Se usa sobre fondo oscuro (Campo) o claro (Fondo), nunca sobre fotografías sin una capa oscura que asegure el contraste.
 
-Token	Valor	Uso principal
-Field Night	#071A18	Encabezados, navegación y fondos de alto contraste.
-Control Green	#247A59	Acciones confirmadas, bordes y navegación activa.
-Active Mint	#67E8A5	CTA principal, operación correcta y conectividad.
-Alert Amber	#F4B942	Posible fuga, revisión requerida y autorización pendiente.
-Surface Cream	#F5F7F2	Fondos de lectura y separación de secciones.
-Ink	#0B1F2A	Texto principal sobre superficies claras.
-Interface Blue	#1F4E79	Información, historial, recuperación y documentación.
-La tipografía propuesta es Inter para productos digitales, con Arial o Segoe UI como alternativas de sistema. Los títulos usan peso 700 u 800; el cuerpo usa 400 o 500; los valores críticos usan 700. Se evita escribir párrafos completos en mayúsculas. Las etiquetas breves de estado pueden usar mayúsculas cuando mantienen legibilidad.
+**Colores.** El Design System tiene una paleta de marca, que usa el Landing Page, y una paleta de aplicación, que usan la aplicación web y la móvil. Las dos comparten el verde como color de control y el ámbar como color de revisión.
 
-Los iconos son lineales y se acompañan con texto. Ningún estado depende únicamente del color: un evento incluye icono, etiqueta y descripción. Las fotografías deben mostrar contextos agrícolas reales, equipos instalados y zonas observadas; no deben sugerir precisión, rendimiento ni disponibilidad que todavía no hayan sido validados.
+| Token | Valor | Uso |
+|---|---|---|
+| Campo | `#071A18` | Fondo del hero, pie de página y textos sobre claro en el Landing Page. |
+| Control | `#247A59` | Acciones confirmadas, enlaces y navegación activa en el Landing Page. |
+| Activo | `#67E8A5` | Botón principal del Landing Page y estado "en línea". |
+| Alerta | `#F4B942` | Posible fuga, revisión requerida y plan recomendado. |
+| Fondo | `#F5F7F2` | Fondo de lectura del Landing Page. |
+| ag-primary | `#0F4C3A` | Barra lateral, botones principales y encabezados de la aplicación. |
+| ag-accent | `#78B159` | Indicadores positivos y gráficos de caudal de entrada. |
+| ag-success / ag-warning / ag-danger / ag-info | `#1F7A4C` / `#B57418` / `#C33E3E` / `#2D6F9F` | Estados: normal, revisión, crítico e información. |
+| ag-bg / ag-surface | `#F5F7F3` / `#FFFFFF` | Fondo de la aplicación y de las tarjetas. |
 
-![AgroLeak Visual Style Guide](../assets/cap5/agroleak-visual-style-guide.png)
+**Tipografía.** Se usa Inter en todos los productos, con Roboto y Arial como alternativas. Los títulos usan peso 800; el texto, peso 400 o 500; los valores críticos (caudal, porcentaje de pérdida) usan peso 700. La escala es: título de página de 28 a 32 px, título de tarjeta de 18 px, texto de 14 a 16 px y etiquetas de 12 px.
 
-*AgroLeak Visual Style Guide*
+**Espaciado.** Se usa una grilla de 8 px. Las tarjetas tienen un radio de 14 a 20 px y un margen interior de 24 px. Entre secciones del Landing Page se deja un espacio de 92 px.
 
-#### Componentes y estados
+**Tono de comunicación.** AgroLeak habla como un técnico de confianza: serio, casual, respetuoso y sereno. Explica qué pasó y qué hacer sin alarmar ("Posible fuga en el Sector 2", no "¡PELIGRO!") y no promete precisión que no se ha validado (la confianza del modelo de plagas siempre se muestra como un porcentaje).
 
-| **Componente**         | **Regla de diseño**                                                                               |
-|------------------------|---------------------------------------------------------------------------------------------------|
-| Botón primario         | Una acción principal por vista; verbo explícito como Autorizar, Guardar o Solicitar demostración. |
-| Botón secundario       | Alternativa reversible como Revisar evidencia, Cancelar o Volver.                                 |
-| Tarjeta de estado      | Identifica sector, fuente, último dato válido y estado operativo.                                 |
-| Alerta                 | Incluye severidad, origen, evidencia, fecha y acción disponible.                                  |
-| Confirmación de acción | Resume el actuador, duración, límite y efecto esperado antes de confirmar.                        |
-| Estado vacío           | Explica por qué no hay datos y ofrece una acción concreta.                                        |
-| Estado offline         | Indica qué continúa operando localmente y qué información está pendiente de sincronizar.          |
-| Error                  | Evita culpar al usuario; explica el problema, lo conservado y el siguiente paso seguro.           |
+**Íconos y estados.** Los íconos son lineales (Material Icons) y siempre van con un texto. Ningún estado depende solo del color: cada alerta lleva un ícono, una etiqueta de severidad y una descripción.
 
+**Diseño inclusivo.** Los colores de texto cumplen el contraste WCAG AA. Los formularios tienen etiquetas visibles y mensajes de error que explican cómo corregir el dato. Las imágenes tienen texto alternativo y la aplicación web se puede usar con el teclado. Todos los productos están en inglés por defecto y se pueden cambiar a español.
+
+<img src="../assets/cap5/agroleak-visual-style-guide.png" alt="Guía visual de AgroLeak: logo, paletas de marca y de aplicación, tipografía y componentes" width="100%">
+
+**Componentes y estados**
+
+| Componente | Regla de diseño |
+|---|---|
+| Botón primario | Una acción principal por vista, con un verbo explícito: Cerrar válvula, Guardar, Solicitar demostración. |
+| Botón secundario | Alternativa reversible: Revisar evidencia, Cancelar, Volver. |
+| Tarjeta de indicador | Valor grande, unidad, nombre del indicador y comparación o fecha. |
+| Alerta | Ícono, severidad, tipo, sector, dispositivo, hora y acción disponible. |
+| Confirmación de acción física | Resume la válvula, el sector y el efecto antes de enviar el comando. |
+| Estado vacío | Explica por qué no hay datos y ofrece una acción concreta. |
+| Estado sin conexión | Indica que el dato está desactualizado y la hora del último dato recibido. |
+| Error | No culpa al usuario; explica qué pasó y el siguiente paso. |
 
 ### 5.1.2. Web, Mobile and IoT Style Guidelines
 
-| **Superficie**     | **Criterios de diseño**                                                                                                                    |
-|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| Landing Page       | Narrativa comercial vertical, navegación por anclas, CTA visible, contenido responsive y explicación transparente de alcances y seguridad. |
-| Web Application    | Densidad moderada, navegación lateral, filtros persistentes, comparación de series, evidencia ampliable y soporte completo de teclado.     |
-| Mobile Application | Prioridad a alertas, evidencia y aprobaciones; objetivos táctiles mínimos de 44 px; flujos cortos y estados offline visibles.              |
-| IoT Device         | Etiquetas físicas resistentes, LEDs con texto o leyenda, parada manual accesible, cableado identificado y estado seguro por defecto.       |
+| Producto | Criterios de diseño |
+|---|---|
+| Landing Page | Narrativa vertical con anclas, un botón principal visible en cada sección, diseño responsive desde 360 px y cambio de idioma en el encabezado. |
+| Web Application | Angular Material sobre Material Design. Barra lateral fija, tarjetas de indicadores, tablas con filtros y gráficos con valores numéricos y unidades. Las acciones físicas se separan de los filtros y piden confirmación. |
+| Mobile Application | Material Design 3 en Android. Barra de navegación inferior, tarjetas a todo el ancho, áreas táctiles de 48 dp y notificaciones push para las alertas. Una acción física no se ejecuta con un solo toque: siempre pide confirmación. |
+| Nodo de sector (IoT) | Indicadores físicos con un significado único y documentado, etiquetas en los cables y estado seguro por defecto. |
 
-**Web Application.** El dashboard presenta un resumen de la granja y permite profundizar por parcela, tramo, punto de observación, alerta o período. Las gráficas no sustituyen los valores numéricos ni las unidades. Los controles de apertura, cierre o actuación se separan de los filtros de lectura y requieren confirmación cuando cambian un estado físico.
+**Web Application.** El dashboard resume el fundo y permite profundizar por sector, dispositivo, alerta o periodo. Las gráficas siempre van con el valor numérico y su unidad (L/min, bar, %). Los controles de apertura y cierre de la válvula están en la vista de Riego, separados del monitoreo, y piden confirmación.
 
-**Mobile Application.** La experiencia móvil se orienta a decisiones en campo. La pantalla inicial muestra alertas abiertas, sincronización y estado de dispositivos. Una autorización exige abrir la evidencia y confirmar la acción; no se permite ejecutar una acción física con un único toque accidental. Si se pierde conectividad, la aplicación diferencia los datos almacenados en el teléfono de la operación que sigue ejecutándose en el Edge.
+**Mobile Application.** La pantalla de inicio prioriza las alertas activas y el estado de los sectores. Cerrar una válvula exige abrir la alerta o el sector y confirmar. Si el teléfono pierde conexión, la aplicación indica que el dato está desactualizado y aclara que el Edge sigue protegiendo el sector.
 
-**IoT Device.** La interfaz física emplea una carcasa rotulada, indicadores de alimentación, conectividad, operación y bloqueo, además de una parada manual. El verde indica operación normal, el ámbar solicita revisión y el rojo identifica bloqueo o falla; cada color debe tener una etiqueta o patrón de parpadeo documentado. La disposición evita que una persona confunda la electroválvula hidráulica con el actuador localizado del punto de observación.
+**Interacción con la interfaz física del nodo de sector.** El prototipo no tiene pantalla; se comunica con el usuario mediante un LED, un buzzer y la posición de la válvula:
 
+| Señal | Significado | Cuándo ocurre |
+|---|---|---|
+| Un pitido corto al encender | El nodo arrancó correctamente. | Al conectar la alimentación. |
+| LED rojo apagado y sin sonido | Riego normal. | La pérdida de caudal está por debajo del umbral. |
+| LED rojo encendido y un pitido cada 3 segundos | Fuga sospechada o válvula bloqueada. | El Edge informa una fuga, el bloqueo de seguridad está activo o el nodo cerró la válvula por su cuenta. |
+| Palanca de la válvula girada 90° | Válvula cerrada. | Se ejecutó un comando CLOSE o el cierre automático. |
+
+Los cables siguen un código de colores (rojo 5 V, negro GND, amarillo señal de caudal, naranja señal del servo) y cada sensor está rotulado como "Entrada" o "Salida". Ante cualquier falla de comunicación, el nodo mantiene la válvula en su último estado y, si el sector estaba en AUTO_SAFE, la cierra.
 
 ## 5.2. Information Architecture
 
-La arquitectura de información combina organización jerárquica, organización por tareas y orden cronológico. La jerarquía principal es Granja \> Parcela \> Tramo de riego o Punto de observación \> Evento. Las tareas prioritarias son monitorear, revisar evidencia, autorizar, resolver y consultar historial. Dentro de una alerta o historial, los eventos se muestran del más reciente al más antiguo.
+La arquitectura de información organiza el contenido según cómo trabajan los User Personas: el Ing. Vega revisa sus sectores desde el celular y reacciona a una alerta, y Alexis Alarcón controla varios sectores desde la laptop y necesita historial para auditorías. La jerarquía principal es Fundo › Parcela › Sector de riego › Dispositivo, y las tareas más frecuentes son monitorear, atender una alerta y operar una válvula.
 
-![AgroLeak Information Architecture](../assets/cap5/information-architecture.png)
+<img src="../assets/cap5/information-architecture.png" alt="Arquitectura de información de AgroLeak" width="100%">
 
 ### 5.2.1. Organization Systems
 
-| **Sistema de organización** | **Aplicación**                                          | **Ejemplo**                                         |
-|-----------------------------|---------------------------------------------------------|-----------------------------------------------------|
-| Jerárquico                  | Ubicación física y pertenencia de dispositivos.         | Granja Norte \> Parcela 2 \> Tramo 02.              |
-| Orientado a tareas          | Acciones frecuentes del productor.                      | Revisar alerta, autorizar acción, cerrar incidente. |
-| Cronológico                 | Eventos, telemetría, comandos y auditoría.              | Historial de las últimas 24 horas.                  |
-| Por estado                  | Priorización operativa.                                 | Normal, revisión requerida, bloqueado, offline.     |
-| Por fuente                  | Diferencia entre circuito hidráulico y circuito visual. | Caudal, plaga, actuador, sistema.                   |
-
-La Landing Page utiliza una organización secuencial: propuesta de valor, problema, dos circuitos de protección, funcionamiento, seguridad, kit, preguntas y CTA. La aplicación web utiliza una organización jerárquica y por tareas. La aplicación móvil simplifica la jerarquía y prioriza alertas, evidencia y aprobaciones. El dispositivo IoT expone únicamente estados operativos y controles de seguridad.
+| Grupo de información | Organización visual | Esquema de categorización | Ejemplo |
+|---|---|---|---|
+| Landing Page | Secuencial | Por tópicos y por audiencia | Inicio → Solución → Cómo funciona → Kit → En campo → Precios → Seguridad → Demostración. Precios y Seguridad se dirigen al Segmento 2. |
+| Estructura del fundo | Jerárquica | Alfabético | Fundo Santa Rosa › Parcela Norte › Sector 2. |
+| Dashboard | Matricial | Por tópicos | Tarjetas de consumo, pérdida, alertas y plagas en una grilla, seguidas de gráficos. |
+| Monitoreo y lecturas | Jerárquica | Cronológico | Lecturas del dispositivo de la más reciente a la más antigua. |
+| Alertas | Jerárquica | Por estado y severidad, luego cronológico | Activas críticas primero; resueltas en el historial. |
+| Registro de fundo y dispositivos | Secuencial | Paso a paso | Crear fundo → parcela → sector → registrar dispositivo → asignar al sector. |
+| Menú de la aplicación | Jerárquica | Por tópicos | Dashboard, Fundos, Dispositivos, Monitoreo, Alertas, Riego, Plagas. |
 
 ### 5.2.2. Labeling Systems
 
-Las etiquetas evitan absolutos no demostrados y mantienen correspondencia con el lenguaje ubicuo del capítulo II.
+Las etiquetas usan el Ubiquitous Language del capítulo II, con el mínimo de palabras, y tienen su versión en inglés para el cambio de idioma.
 
-| **Concepto interno**  | **Etiqueta para el usuario**           | **Etiqueta que debe evitarse**     |
-|-----------------------|----------------------------------------|------------------------------------|
-| FlowAnomaly           | Posible fuga o anomalía de caudal      | Fuga confirmada                    |
-| TargetPestConfirmed   | Plaga objetivo confirmada por la regla | Diagnóstico definitivo             |
-| PestInference         | Detección de IA                        | Plaga eliminada                    |
-| ValveClosureRequested | Cierre preventivo solicitado           | Reparación automática              |
-| SafetyLockout         | Bloqueo de seguridad                   | Error desconocido                  |
-| PendingSync           | Pendiente de sincronización            | Información perdida                |
-| MANUAL_APPROVAL       | Requiere aprobación                    | Acción automática                  |
-| SAFE_AUTO_DEMO        | Demostración automática segura         | Aplicación automática de pesticida |
+| Conjunto de información | Etiqueta (ES) | Etiqueta (EN) | Etiqueta que se evita |
+|---|---|---|---|
+| Resumen del fundo | Dashboard | Dashboard | Inicio general |
+| Estructura agrícola | Fundos | Farms | Granjas |
+| Inventario IoT | Dispositivos | Devices | Hardware |
+| Lecturas | Monitoreo | Monitoring | Telemetría cruda |
+| Incidencias | Alertas | Alerts | Errores |
+| Válvulas | Riego | Irrigation | Actuadores |
+| Observaciones de la cámara | Plagas | Pests | Diagnóstico IA |
+| Alerta `LEAK` | Posible fuga | Possible leak | Fuga confirmada |
+| Alerta `PEST_DETECTED` | Plaga detectada (confianza 82 %) | Pest detected (82 % confidence) | Plaga confirmada |
+| Alerta `DEVICE_OFFLINE` | Dispositivo sin conexión | Device offline | Error desconocido |
+| Bloqueo de seguridad | Válvula bloqueada | Valve locked | Falla |
+| Modos de operación | Solo monitoreo · Manual · Cierre automático | Monitor only · Manual · Auto-safe | MANUAL_APPROVAL, SAFE_AUTO_DEMO |
 
-Los botones utilizan verbos específicos: Revisar evidencia, Autorizar, Rechazar, Cerrar válvula, Registrar inspección, Reabrir después de inspección y Marcar como resuelta. Se evita Aceptar cuando no comunica el efecto de la acción.
+En los botones se usan verbos específicos: Cerrar válvula, Abrir válvula, Reconocer, Resolver, Revisar evidencia, Solicitar demostración. Se evita "Aceptar" cuando no comunica el efecto de la acción. Las asociaciones también se apoyan en las etiquetas: "Comenzar" en el encabezado del Landing Page lleva al inicio de sesión, y el contador junto a "Alertas" en el menú indica cuántas están activas.
 
 ### 5.2.3. SEO Tags and Meta Tags
 
-La estrategia SEO corresponde únicamente a la Landing Page pública. Las aplicaciones autenticadas no deben indexarse.
+**Landing Page** (indexable)
 
-| **Elemento**            | **Propuesta**                                                                                                                                               |
-|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| lang                    | es-PE para la versión inicial; preparar recursos para inglés.                                                                                               |
-| title                   | AgroLeak \| Detecta fugas y plagas. Actúa a tiempo.                                                                                                         |
-| description             | AgroLeak detecta posibles fugas y una plaga objetivo con sensores, visión artificial y acciones localizadas para proteger el cultivo desde el propio campo. |
-| viewport                | width=device-width, initial-scale=1                                                                                                                         |
-| theme-color             | \#071A18                                                                                                                                                    |
-| Encabezado principal    | Un solo h1 centrado en la propuesta de valor.                                                                                                               |
-| Encabezados secundarios | Jerarquía semántica h2 y h3 sin saltos.                                                                                                                     |
-| Texto alternativo       | Describe propósito y contenido de la imagen, no su apariencia decorativa.                                                                                   |
-| Open Graph              | Título, descripción e imagen social cuando exista un recurso aprobado.                                                                                      |
-| robots                  | index, follow solo al publicar una versión comercial revisada.                                                                                              |
+| Elemento | Valor |
+|---|---|
+| `lang` | `en` por defecto, con versión `es-PE` mediante `hreflang` |
+| `title` | AgroLeak · Detect irrigation leaks and pests in time |
+| `meta description` | AgroLeak monitors inflow and outflow, closes the valve when a leak persists and sends pest evidence from the field to your phone. |
+| `meta keywords` | irrigation leak detection, IoT agriculture, drip irrigation monitoring, pest monitoring camera, smart valve, Peru agtech |
+| `meta author` | AgroLeak – UPC 1ASI0572, 2026-20 |
+| `meta viewport` | `width=device-width, initial-scale=1` |
+| `meta theme-color` | `#071A18` |
+| `meta robots` | `index, follow` |
+| Open Graph | `og:title`, `og:description`, `og:image` (logo sobre fondo Campo), `og:type=website` |
+| Encabezados | Un solo `h1` con la propuesta de valor; `h2` por sección y `h3` en tarjetas, sin saltos de nivel. |
 
-Las palabras clave se incorporan de manera natural en el contenido: monitoreo de riego, detección de fugas agrícolas, cámara con inteligencia artificial, monitoreo de plagas, IoT agrícola y control localizado. No se repiten como listas ocultas ni se realizan afirmaciones de rendimiento sin evidencia.
+**Web Application** (no indexable)
+
+| Elemento | Valor |
+|---|---|
+| `title` | AgroLeak · Irrigation monitoring (cada vista agrega su nombre: "Alerts · AgroLeak") |
+| `meta description` | AgroLeak: IoT monitoring of irrigation sectors, alerts, valves, pests and water analytics. |
+| `meta keywords` | AgroLeak, irrigation dashboard, leak alerts, valve control |
+| `meta author` | AgroLeak – UPC 1ASI0572, 2026-20 |
+| `meta robots` | `noindex, nofollow` (las vistas requieren sesión) |
+| `meta theme-color` | `#0F4C3A` |
+
+**Mobile Application** (ASO en Google Play)
+
+| Elemento | Valor |
+|---|---|
+| App title | AgroLeak: Irrigation & Pests |
+| App subtitle (short description) | Leak alerts, valve control and pest evidence for your farm. |
+| App keywords | irrigation, drip irrigation, leak detection, smart farming, IoT, valve, pests, agriculture Peru |
+| App description | AgroLeak connects the sensors in your irrigation sectors to your phone. Get an alert when outflow drops below inflow, check the readings, close the valve remotely or let AgroLeak close it automatically, and review pest photos with their confidence before sending an evaluator. |
+| Categoría | Productividad / Agricultura |
 
 ### 5.2.4. Searching Systems
 
-La Landing Page no requiere buscador por su extensión; la navegación por anclas y las preguntas frecuentes cubren la localización de contenido. Las aplicaciones sí requieren búsqueda contextual y filtros.
+El Landing Page no necesita un buscador: es una sola página y se recorre con las anclas del menú. En las aplicaciones, la búsqueda se resuelve con filtros, porque los usuarios buscan por sector, dispositivo y periodo más que por texto.
 
-| **Área**            | **Criterios de búsqueda y filtrado**                                  |
-|---------------------|-----------------------------------------------------------------------|
-| Granjas y parcelas  | Nombre, código o ubicación registrada.                                |
-| Dispositivos        | Device ID, tipo, estado, parcela y última comunicación.               |
-| Alertas             | Estado, severidad, fuente, parcela, rango de fechas y texto.          |
-| Historial           | Tipo de evento, actor, dispositivo, resultado y período.              |
-| Evidencias de plaga | Punto de observación, clase, rango de confianza, validación y modelo. |
+| Vista | Búsqueda y filtros | Cómo se muestran los resultados |
+|---|---|---|
+| Fundos | Búsqueda por nombre de fundo. | Tarjetas por fundo con su área y número de sectores. |
+| Dispositivos | Filtros por tipo (gateway, sensor, cámara, válvula), estado (en línea, sin conexión) y sector. | Tabla con nombre, tipo, sector, estado y última actividad; los dispositivos sin conexión se resaltan en ámbar. |
+| Monitoreo | Dispositivo, tipo de lectura (caudal de entrada, caudal de salida, presión, humedad) y rango de fechas (24 h, 7 días o personalizado). | Gráfico de líneas y tabla cronológica con mínimo, máximo y promedio. |
+| Alertas | Estado (activa, reconocida, resuelta), severidad, tipo y dispositivo. | Lista de la más reciente a la más antigua, con contadores por estado arriba. |
+| Plagas | Sector y rango de fechas. | Tarjetas con la imagen, el tipo de plaga, la cantidad y la confianza. |
 
-La búsqueda muestra coincidencias mientras el usuario escribe solo cuando existen datos locales suficientes. En conexión limitada, se indica que los resultados corresponden a información sincronizada. Los filtros activos permanecen visibles y pueden restablecerse con una sola acción.
-
+Los filtros activos siempre están visibles, se pueden quitar con un clic y se conservan al volver desde un detalle. Si ningún dato coincide, la vista lo indica y mantiene los filtros.
 
 ### 5.2.5. Navigation Systems
 
-| **Superficie**     | **Navegación principal**                                                   | **Navegación contextual**                                 |
-|--------------------|----------------------------------------------------------------------------|-----------------------------------------------------------|
-| Landing Page       | Anclas: solución, funcionamiento, kit, seguridad y preguntas.              | CTA hacia demostración o piloto.                          |
-| Web Application    | Barra lateral: resumen, riego, plagas, alertas, historial y configuración. | Breadcrumb de granja, parcela y elemento.                 |
-| Mobile Application | Barra inferior: inicio, alertas, evidencia y cuenta.                       | Acciones dentro del detalle de alerta.                    |
-| IoT Device         | Sin navegación jerárquica.                                                 | Botón de prueba controlada, parada y reinicio autorizado. |
+| Producto | Navegación global | Navegación local y contextual |
+|---|---|---|
+| Landing Page | Encabezado fijo con anclas: Solución, Cómo funciona, Kit, En campo, Precios, Seguridad; botones "Solicitar demo" y "Comenzar". En el móvil, el menú se abre con un botón. | Cada sección termina con un botón hacia la demostración; "Comenzar" lleva al inicio de sesión de la aplicación web. |
+| Web Application | Barra lateral: Dashboard, Fundos, Dispositivos, Monitoreo, Alertas, Riego, Plagas; abajo, idioma y Cerrar sesión. Encabezado con el estado de conexión y el perfil. | Desde una alerta se llega al monitoreo del dispositivo y al riego del sector; desde un fundo, a sus parcelas y sectores. |
+| Mobile Application | Barra inferior: Inicio, Alertas, Sectores, Plagas, Perfil. | Una notificación abre directamente el detalle de la alerta; desde el detalle se puede ver el sector y cerrar la válvula. |
+| Nodo de sector | Sin navegación; solo señales del LED y del buzzer. | Monitor serial para el técnico: `h` ayuda, `i` información, `s` estado. |
 
-El sistema conserva la ubicación del usuario al volver desde una evidencia. Las rutas protegidas redirigen al inicio de sesión y regresan al destino original después de autenticarse. La acción Atrás nunca ejecuta ni revierte un comando físico.
-
+Las rutas protegidas llevan al inicio de sesión y, después de autenticarse, al destino original. La acción "Volver" nunca ejecuta ni deshace un comando de válvula.
 
 ## 5.3. Landing Page UI Design
 
+El Landing Page traduce el Impact Map en una narrativa vertical. Primero responde qué resuelve AgroLeak (BG04, US01), luego cómo funciona y qué se instala (US02), cuánto cuesta (US03) y por qué es seguro (US04), y termina en el formulario de demostración (US05). La organización secuencial y las anclas del encabezado permiten a cada segmento saltar a lo que le interesa: el Ing. Vega a "Cómo funciona" y "Kit", y Alexis Alarcón a "Precios" y "Seguridad".
+
 ### 5.3.1. Landing Page Wireframe
 
-Los wireframes de la landing page representan la estructura y jerarquía de sus secciones antes de aplicar el diseño visual final. Permiten revisar la navegación, la presentación de la propuesta de valor y la ubicación de las llamadas a la acción.
+Los wireframes definen la estructura y la jerarquía de cada sección antes del diseño visual. En la versión de escritorio, el hero se divide en dos columnas (mensaje y evidencia visual) y las secciones alternan texto e imagen. En la versión móvil, todo pasa a una columna, el menú se agrupa en un botón y los planes se apilan. El botón principal queda siempre visible en el primer pantallazo.
 
-> Insertar aquí las imágenes de los wireframes de la landing page cuando se incorporen a `assets/cap5`.
+**Desktop Web Browser**
+
+<img src="../assets/cap5/landing-wireframe-desktop.png" alt="Wireframe del Landing Page en escritorio" width="100%">
+
+**Mobile Web Browser**
+
+<img src="../assets/cap5/landing-wireframe-mobile.png" alt="Wireframe del Landing Page en móvil" width="60%">
 
 ### 5.3.2. Landing Page Mock-up
 
-Los siguientes mockups muestran la propuesta visual de la landing page de AgroLeak. En conjunto presentan la solución, explican su funcionamiento y el kit, muestran el contexto de uso en campo, detallan los precios referenciales y permiten solicitar una demostración.
+Los mock-ups aplican la paleta de marca, la tipografía Inter y los componentes de la sección 5.1. El hero usa el fondo Campo con el botón principal en verde Activo para el contraste. Las fotografías de campo llevan una capa oscura y una leyenda, y cada sección mantiene un solo botón principal.
 
-#### Sección de inicio
+**Desktop Web Browser**
 
-La pantalla inicial introduce la propuesta de valor de AgroLeak: proteger el agua y el cultivo mediante monitoreo local y control humano. Incluye la navegación principal, llamadas a solicitar una demostración y una vista resumida de la detección de una diferencia de caudal.
+Sección de inicio: presenta la propuesta de valor, el botón "Comenzar" y una tarjeta con la diferencia de caudal de un sector.
 
-<img src="../assets/cap5/landing-mockup-1.jpg.png" alt="Mockup de inicio de la landing page de AgroLeak" width="100%">
+<img src="../assets/cap5/landing-mockup-1.jpg.png" alt="Mock-up de la sección de inicio del Landing Page" width="100%">
 
-#### Sección de solución
+Sección de solución: presenta los dos riesgos que AgroLeak monitorea, las fugas y las plagas.
 
-Esta sección presenta los dos problemas que atiende la solución: las diferencias de caudal en el riego y las señales visuales de posibles plagas. Explica el uso de evidencia y revisión, evitando presentar una inferencia como diagnóstico definitivo.
+<img src="../assets/cap5/landing-mockup-2.jpg.png" alt="Mock-up de la sección de solución" width="100%">
 
-<img src="../assets/cap5/landing-mockup-2.jpg.png" alt="Mockup de la sección de solución de AgroLeak" width="100%">
+Funcionamiento y kit: explica los pasos sensar, validar, actuar y trazar, y los componentes del kit.
 
-#### Sección de funcionamiento y kit
+<img src="../assets/cap5/landing-mockup-3.jpg.png" alt="Mock-up de funcionamiento y kit" width="100%">
 
-El diseño describe el flujo general de la solución —sensar, validar, actuar y trazar— y presenta los componentes principales del kit IoT propuesto para el MVP.
+En campo: muestra fotografías reales de riego y de plagas con su leyenda.
 
-<img src="../assets/cap5/landing-mockup-3.jpg.png" alt="Mockup del funcionamiento y kit IoT de AgroLeak" width="100%">
+<img src="../assets/cap5/landing-mockup-4.jpg.png" alt="Mock-up de la sección en campo" width="100%">
 
-#### Sección de contexto de uso en campo
+Precios: presenta el kit y los planes Esencial, Productor y Fundo.
 
-La sección relaciona la interfaz con el entorno agrícola mediante imágenes de operación, riego localizado y evidencia visual de plagas. Su objetivo es explicar cómo la tecnología acompaña la revisión del productor.
+<img src="../assets/cap5/landing-mockup-6.jpg.png" alt="Mock-up de precios" width="100%">
 
-<img src="../assets/cap5/landing-mockup-4.jpg.png" alt="Mockup de contexto de uso de AgroLeak en campo" width="100%">
+Solicitud de demostración: formulario con los datos de contacto y del cultivo.
 
-#### Sección de precios referenciales
+<img src="../assets/cap5/landing-mockup-5.jpg.png" alt="Mock-up del formulario de demostración" width="100%">
 
-Esta vista comunica una propuesta referencial de pago por el kit y planes de suscripción. Los precios se presentan como parte del mockup y deben validarse antes de tratarse como una oferta comercial definitiva.
+**Mobile Web Browser**
 
-<img src="../assets/cap5/landing-mockup-6.jpg.png" alt="Mockup de precios referenciales de AgroLeak" width="100%">
+<img src="../assets/cap5/landing-mockup-mobile.png" alt="Mock-up del Landing Page en móvil" width="100%">
 
-#### Sección de solicitud de demostración
-
-El formulario permite que una persona interesada registre información de contacto y datos generales de su operación agrícola para solicitar una demostración o piloto.
-
-<img src="../assets/cap5/landing-mockup-5.jpg.png" alt="Mockup del formulario para solicitar una demostración de AgroLeak" width="100%">
 ## 5.4. Applications UX/UI Design
+
+La solución tiene dos aplicaciones: la aplicación web (Angular), pensada para Alexis Alarcón y la gestión desde la laptop, y la aplicación móvil (Android), pensada para el Ing. Vega y la atención de alertas en campo. Ambas comparten la paleta de aplicación, las etiquetas y los estados de la sección 5.1.
 
 ### 5.4.1. Applications Wireframes
 
-Los wireframes de la aplicación web muestran la estructura de las pantallas operativas de AgroLeak antes del acabado visual. Las vistas cubren el acceso a la plataforma y los módulos de gestión, monitoreo y atención de alertas.
+#### Web Application
 
-#### Acceso a la aplicación
+Los wireframes de la aplicación web muestran la estructura de cada vista. Todas comparten la barra lateral y el encabezado, lo que permite cambiar de tarea sin perder el contexto.
 
-El wireframe de inicio de sesión organiza los campos de acceso y la entrada al centro de operaciones. El wireframe de registro presenta la creación de una cuenta para utilizar la plataforma.
+Inicio de sesión y registro: formulario a la derecha y mensaje de valor a la izquierda; el registro pide nombres, apellidos, correo y contraseña.
 
-<img src="../assets/cap5/wireframe-login.png" alt="Wireframe de inicio de sesión de la aplicación web AgroLeak" width="100%">
+<img src="../assets/cap5/wireframe-login.png" alt="Wireframe de inicio de sesión" width="100%">
 
-<img src="../assets/cap5/wireframe-registro.png" alt="Wireframe de registro de usuario de la aplicación web AgroLeak" width="100%">
+<img src="../assets/cap5/wireframe-registro.png" alt="Wireframe de registro" width="100%">
 
-#### Dashboard
+Dashboard: grilla de cuatro indicadores, gráfico de telemetría de 24 horas, estado de los dispositivos y distribución de alertas.
 
-El dashboard resume el estado operativo mediante indicadores, telemetría, alertas y estado de los dispositivos.
+<img src="../assets/cap5/wirefram-dashboard.png" alt="Wireframe del dashboard" width="100%">
 
-<img src="../assets/cap5/wirefram-dashboard.png" alt="Wireframe del dashboard de AgroLeak" width="100%">
+Fundos: tarjetas por fundo con acceso a su estructura de parcelas, sectores y cultivos.
 
-#### Gestión de fundos
+<img src="../assets/cap5/wirefram-fundos.png" alt="Wireframe de fundos" width="100%">
 
-Esta vista permite consultar los fundos registrados y acceder a la gestión de su estructura agrícola.
+Dispositivos: tabla con el tipo, el sector, el estado y la última actividad, y el formulario para registrar un dispositivo.
 
-<img src="../assets/cap5/wirefram-fundos.png" alt="Wireframe de gestión de fundos" width="100%">
+<img src="../assets/cap5/wirefram-dispositivos.png" alt="Wireframe de dispositivos" width="100%">
 
-#### Gestión de dispositivos
+Monitoreo: filtros de dispositivo y rango, indicadores de caudal, presión y humedad, e historial.
 
-El wireframe organiza el listado de dispositivos IoT y permite revisar su estado y datos de asociación.
+<img src="../assets/cap5/wireframe-monitoreo.png" alt="Wireframe de monitoreo" width="100%">
 
-<img src="../assets/cap5/wirefram-dispositivos.png" alt="Wireframe de gestión de dispositivos IoT" width="100%">
+Alertas: contadores por estado, filtros y lista de alertas con sus acciones.
 
-#### Monitoreo
+<img src="../assets/cap5/wireframe-alertas.png" alt="Wireframe de alertas" width="100%">
 
-La pantalla de monitoreo presenta indicadores de telemetría y un espacio para consultar el historial de lecturas en un periodo seleccionado.
+Riego: selección de la válvula, modo de operación, botones de abrir y cerrar y último comando.
 
-<img src="../assets/cap5/wireframe-monitoreo.png" alt="Wireframe del módulo de monitoreo" width="100%">
+<img src="../assets/cap5/wirefram-control-riego.png" alt="Wireframe de riego" width="100%">
 
-#### Alertas
+Plagas: observaciones por sector con su imagen, tipo, cantidad y confianza.
 
-Esta vista agrupa las alertas para facilitar su revisión y priorización según el estado y la severidad.
+<img src="../assets/cap5/wireframe-plagas.png" alt="Wireframe de plagas" width="100%">
 
-<img src="../assets/cap5/wireframe-alertas.png" alt="Wireframe del módulo de alertas" width="100%">
+Perfil: nombre, correo y rol del usuario.
 
-#### Control de riego
+<img src="../assets/cap5/wireframe-perfil.png" alt="Wireframe del perfil" width="100%">
 
-El wireframe de riego presenta el espacio de interacción con las válvulas y la consulta del resultado reportado por el dispositivo.
+#### Mobile Application
 
-<img src="../assets/cap5/wirefram-control-riego.png" alt="Wireframe del módulo de control de riego" width="100%">
+Los wireframes de la aplicación móvil priorizan la atención de alertas. La pantalla de inicio muestra primero las alertas activas y luego el estado de cada sector. El detalle de una alerta muestra la evidencia antes de la acción. El cierre de la válvula siempre pasa por una confirmación.
 
-#### Monitoreo de plagas
-
-Esta pantalla organiza las observaciones asociadas a cámaras y sectores, y contempla el acceso al registro de una nueva observación.
-
-<img src="../assets/cap5/wireframe-plagas.png" alt="Wireframe del módulo de monitoreo de plagas" width="100%">
-
-#### Perfil de usuario
-
-El wireframe del perfil presenta la información de identidad y rol del usuario dentro de AgroLeak.
-
-<img src="../assets/cap5/wireframe-perfil.png" alt="Wireframe del perfil de usuario" width="100%">
+<img src="../assets/cap5/mobile-wireframes.png" alt="Wireframes de la aplicación móvil" width="100%">
 
 ### 5.4.2. Applications Wireflow Diagrams
 
+Para cada User goal se elaboró un Wireflow con los wireframes de las aplicaciones. Cada paso muestra la pantalla en el estado que resulta de la interacción anterior, y las flechas indican la acción que produce el cambio.
+
+**Wireflow 1 · Ing. Vega · Cerrar la válvula ante una posible fuga (aplicación móvil)**
+
+User goal: como productor tecnificado, quiero enterarme de una posible fuga y cerrar la válvula del sector desde mi celular para no perder más agua (US29, US17, US20).
+
+El Ing. Vega recibe la notificación y abre el detalle de la alerta, donde ve la pérdida de caudal y las lecturas. Desde ahí entra al sector, elige "Cerrar válvula" y confirma en el diálogo. La pantalla del sector muestra el comando como pendiente hasta que el nodo lo confirma, y luego la válvula como cerrada.
+
+<img src="../assets/cap5/wireflow-1-cerrar-valvula.png" alt="Wireflow 1: cerrar la válvula ante una posible fuga" width="100%">
+
+**Wireflow 2 · Ing. Vega · Registrar el fundo y conectar el nodo (aplicación web)**
+
+User goal: como productor tecnificado, quiero registrar mi fundo y asignar mi nodo a un sector para empezar a monitorear el riego (US08, US12, US13, US14, US15).
+
+El Ing. Vega crea su cuenta, registra el fundo, agrega una parcela y un sector, registra el nodo como dispositivo de tipo gateway y lo asigna al sector. Al terminar, el monitoreo muestra las primeras lecturas.
+
+<img src="../assets/cap5/wireflow-2-registrar-fundo.png" alt="Wireflow 2: registrar el fundo y conectar el nodo" width="100%">
+
+**Wireflow 3 · Alexis Alarcón · Atender una alerta de plaga (aplicación web)**
+
+User goal: como jefe de operaciones agrícolas, quiero revisar la evidencia de una plaga y dejar registro de su atención para enviar al evaluador solo cuando hace falta (US25, US26, US30).
+
+Alexis ve en el dashboard una plaga detectada, filtra las alertas por tipo, abre la observación con su imagen y su confianza, reconoce la alerta y, después de la visita del evaluador, la resuelve.
+
+<img src="../assets/cap5/wireflow-3-alerta-plaga.png" alt="Wireflow 3: atender una alerta de plaga" width="100%">
+
+**Wireflow 4 · Alexis Alarcón · Activar el cierre automático de un sector (aplicación web)**
+
+User goal: como jefe de operaciones agrícolas, quiero configurar un sector en cierre automático para que una fuga persistente se corte aunque nadie esté mirando la plataforma (US19, US21, US22).
+
+Alexis abre Riego, elige la válvula del sector, cambia el modo a cierre automático y confirma. Cuando el Edge cierra la válvula, la vista muestra el bloqueo de seguridad; para reabrir, Alexis cambia a manual y ordena abrir.
+
+<img src="../assets/cap5/wireflow-4-auto-safe.png" alt="Wireflow 4: activar el cierre automático" width="100%">
+
 ### 5.4.3. Applications Mock-ups
 
-Los siguientes mockups presentan la propuesta visual de alta fidelidad para las principales pantallas de la aplicación web de AgroLeak. En conjunto, muestran el acceso a la plataforma y los módulos para consultar el estado de la operación, gestionar fundos y dispositivos, monitorear telemetría, revisar alertas y observar los módulos de riego y plagas.
+#### Web Application
 
-#### Inicio de sesión
+Los mock-ups aplican la paleta de aplicación, la tipografía Inter, los componentes de Angular Material y las etiquetas de la sección 5.2.2. La barra lateral en verde `ag-primary` marca la sección activa, las tarjetas blancas agrupan cada tema y los estados usan color, ícono y texto.
 
-La pantalla de inicio de sesión permite al usuario ingresar a la plataforma y acceder al centro de operaciones.
+Inicio de sesión:
 
-<img src="../assets/cap5/inicio-seion-mockup.jpg" alt="Mockup de inicio de sesión de AgroLeak" width="100%">
+<img src="../assets/cap5/inicio-seion-mockup.jpg" alt="Mock-up de inicio de sesión" width="100%">
 
-#### Registro de usuario
+Registro de usuario:
 
-El formulario de registro presenta los campos necesarios para crear una cuenta en AgroLeak.
+<img src="../assets/cap5/inicio-sesion-mockup2.jpg" alt="Mock-up de registro" width="100%">
 
-<img src="../assets/cap5/inicio-sesion-mockup2.jpg" alt="Mockup de registro de usuario de AgroLeak" width="100%">
+Dashboard: consumo de agua, pérdida estimada, alertas activas, plagas detectadas, telemetría de 24 horas y estado de los dispositivos.
 
-#### Dashboard
+<img src="../assets/cap5/dashboard-pricipal-mockup.jpg" alt="Mock-up del dashboard" width="100%">
 
-El dashboard ofrece una vista ejecutiva de la operación, con indicadores de consumo y pérdida estimada, alertas activas, plagas detectadas, telemetría y estado de los dispositivos.
+Fundos:
 
-<img src="../assets/cap5/dashboard-pricipal-mockup.jpg" alt="Mockup del dashboard principal de AgroLeak" width="100%">
+<img src="../assets/cap5/fundos-mockup.jpg" alt="Mock-up de fundos" width="100%">
 
-#### Gestión de fundos
+Dispositivos IoT:
 
-La vista de fundos permite consultar las unidades agrícolas registradas y acceder a la gestión de su estructura.
+<img src="../assets/cap5/dispositivos-mockup.jpg" alt="Mock-up de dispositivos" width="100%">
 
-<img src="../assets/cap5/fundos-mockup.jpg" alt="Mockup de gestión de fundos en AgroLeak" width="100%">
+Monitoreo:
 
-#### Gestión de dispositivos IoT
+<img src="../assets/cap5/monitoreo-mockup.jpg" alt="Mock-up de monitoreo" width="100%">
 
-Este módulo presenta el listado de dispositivos registrados y permite revisar datos como su tipo, estado, ubicación y sector asociado.
+Alertas:
 
-<img src="../assets/cap5/dispositivos-mockup.jpg" alt="Mockup de gestión de dispositivos IoT en AgroLeak" width="100%">
+<img src="../assets/cap5/alertas-mockup.jpg" alt="Mock-up de alertas" width="100%">
 
-#### Monitoreo
+Riego:
 
-La pantalla de monitoreo organiza las lecturas de caudal, presión y humedad del suelo, junto con filtros por dispositivo y periodo e historial de telemetría.
+<img src="../assets/cap5/control-riego-mockup.jpg" alt="Mock-up de riego" width="100%">
 
-<img src="../assets/cap5/monitoreo-mockup.jpg" alt="Mockup del módulo de monitoreo de AgroLeak" width="100%">
+Plagas:
 
-#### Alertas
+<img src="../assets/cap5/monitoreo-plagas-mockup.jpg" alt="Mock-up de plagas" width="100%">
 
-El módulo de alertas permite revisar incidencias y priorizarlas mediante filtros por estado y severidad.
+Perfil:
 
-<img src="../assets/cap5/alertas-mockup.jpg" alt="Mockup del módulo de alertas de AgroLeak" width="100%">
+<img src="../assets/cap5/profile-mockup.jpg" alt="Mock-up del perfil" width="100%">
 
-#### Control de riego
+#### Mobile Application
 
-Esta pantalla presenta el módulo para operar válvulas y consultar la confirmación reportada por los dispositivos.
+Los mock-ups móviles usan Material Design 3, la paleta de aplicación y tarjetas a todo el ancho. La alerta crítica se distingue por color, ícono y etiqueta, y el botón "Cerrar válvula" ocupa todo el ancho para facilitar el toque en campo.
 
-<img src="../assets/cap5/control-riego-mockup.jpg" alt="Mockup del módulo de control de riego de AgroLeak" width="100%">
-
-#### Monitoreo de plagas
-
-La vista organiza las observaciones de plagas asociadas a cámaras y sectores, y presenta el acceso para registrar una nueva observación.
-
-<img src="../assets/cap5/monitoreo-plagas-mockup.jpg" alt="Mockup del módulo de monitoreo de plagas de AgroLeak" width="100%">
-
-#### Perfil de usuario
-
-El perfil muestra la identidad y el rol del usuario dentro de la aplicación, además de la opción para cerrar sesión.
-
-<img src="../assets/cap5/profile-mockup.jpg" alt="Mockup del perfil de usuario de AgroLeak" width="100%">
+<img src="../assets/cap5/mobile-mockups.png" alt="Mock-ups de la aplicación móvil" width="100%">
 
 ### 5.4.4. Applications User Flow Diagrams
 
-A continuación se presenta el User Flow Diagram de la aplicación web AgroLeak. El diagrama representa las rutas de navegación propuestas desde el ingreso a la plataforma hasta las principales tareas operativas, como consultar fundos y parcelas, monitorear el riego, revisar alertas y gestionar dispositivos. Permite visualizar los puntos de decisión y las alternativas de navegación contempladas en el diseño.
+Los User Flows parten de los Wireflows anteriores y usan los mock-ups de cada vista. Cada uno muestra la ruta esperada (happy path, en verde) y las rutas alternativas (unhappy paths, en rojo) con la condición que las activa.
 
-<img src="../assets/cap5/applications-user-flow-diagrams.jpg" alt="Diagrama de flujo de usuario de la aplicación web AgroLeak" width="100%">
+**User Flow 1 · Ing. Vega · Cerrar la válvula ante una posible fuga**
 
+User goal: cerrar la válvula del sector desde el celular al recibir una alerta de posible fuga.
+
+- **Happy path:** notificación → detalle de la alerta → sector → confirmar cierre → comando pendiente → válvula cerrada.
+- **Unhappy path 1:** si el sector no está en modo manual, la aplicación indica que solo el modo manual acepta comandos y ofrece cambiar el modo.
+- **Unhappy path 2:** si el nodo no confirma, el comando queda como fallido y se genera una alerta.
+
+<img src="../assets/cap5/userflow-1-cerrar-valvula.png" alt="User Flow 1: cerrar la válvula" width="100%">
+
+**User Flow 2 · Ing. Vega · Registrar el fundo y conectar el nodo**
+
+User goal: crear la cuenta, registrar el fundo y dejar el nodo asignado a un sector.
+
+- **Happy path:** registro → fundos → nuevo fundo, parcela y sector → dispositivos → nuevo gateway → asignar sector → monitoreo con lecturas.
+- **Unhappy path 1:** si el correo ya está registrado, el formulario lo indica y ofrece iniciar sesión.
+- **Unhappy path 2:** si todavía no llegan lecturas, el monitoreo muestra el estado vacío con la indicación de revisar el nodo.
+
+<img src="../assets/cap5/userflow-2-registrar-fundo.png" alt="User Flow 2: registrar el fundo" width="100%">
+
+**User Flow 3 · Alexis Alarcón · Atender una alerta de plaga**
+
+User goal: revisar la evidencia de una plaga, reconocer la alerta y resolverla después de la visita del evaluador.
+
+- **Happy path:** dashboard → alertas filtradas por plaga → observación con imagen y confianza → reconocer → resolver.
+- **Unhappy path 1:** si ninguna alerta coincide con los filtros, se muestra el estado vacío y se conservan los filtros.
+- **Unhappy path 2:** si la alerta ya fue resuelta por otro usuario, la acción se rechaza y la lista se actualiza.
+
+<img src="../assets/cap5/userflow-3-alerta-plaga.png" alt="User Flow 3: atender una alerta de plaga" width="100%">
+
+**User Flow 4 · Alexis Alarcón · Activar el cierre automático de un sector**
+
+User goal: configurar un sector en cierre automático y reabrir la válvula después de una inspección.
+
+- **Happy path:** riego → elegir válvula → modo cierre automático → confirmación → válvula cerrada por el Edge con bloqueo → cambiar a manual → abrir válvula.
+- **Unhappy path 1:** si hay un comando pendiente, el cambio de modo se rechaza hasta que se confirme.
+- **Unhappy path 2:** un usuario con rol de técnico no puede reabrir la válvula.
+
+<img src="../assets/cap5/userflow-4-auto-safe.png" alt="User Flow 4: activar el cierre automático" width="100%">
 
 ## 5.5. Applications Prototyping
 
-Los prototipos de AgroLeak deben permitir simular la interacción y la navegación de la aplicación en navegadores web de escritorio y móviles. Las decisiones de interacción se orientan a que el usuario pueda revisar el estado operativo, abrir la evidencia de una alerta y localizar la acción disponible antes de actuar. La navegación y la organización de estas tareas se relacionan con la arquitectura de información de la sección 5.2, en particular con sus sistemas de navegación, y con los criterios de interacción y seguridad definidos en la sección 5.1.
+Los prototipos se construyeron en Figma enlazando los mock-ups según los User Flows de la sección 5.4.4. Las decisiones de interacción siguen la arquitectura de información:
 
-El siguiente User Flow representa las rutas previstas para la aplicación web y orienta los recorridos que deben demostrarse en los prototipos. El diagrama complementa los wireframes y mockups, pero por sí solo no demuestra una simulación de interacción y navegación.
-
-<img src="../assets/cap5/applications-user-flow-diagrams.jpg" alt="Flujo funcional previsto para el prototipo web de AgroLeak" width="100%">
-
-El recorrido contempla que, después de iniciar sesión, el usuario llegue al dashboard y seleccione una tarea operativa. Desde allí puede consultar un fundo o parcela, revisar lecturas y observaciones, inspeccionar una alerta y, cuando corresponda, acceder al control de riego. Las acciones que puedan modificar el estado de un actuador deben presentar evidencia, solicitar autorización cuando aplique y comunicar el resultado recibido del dispositivo.
-
-#### Prototipo en navegador de escritorio
-
+- La navegación global (barra lateral en la web y barra inferior en el móvil) está disponible en todas las vistas.
+- Las acciones físicas siempre pasan por un diálogo de confirmación.
+- Los filtros se aplican sin recargar la vista.
+- Las notificaciones del móvil abren directamente el detalle de la alerta.
 
 
 ## 5.6. IoT Device Design
 
-Esta sección documenta la propuesta de diseño físico y de circuito de los dispositivos IoT de AgroLeak. El diseño debe mostrar cómo se capturan las lecturas de riego y las imágenes para el monitoreo de plagas, cómo se comunican sus estados y cómo se mantienen las salvaguardas de actuación. Las decisiones de interfaz física deben mantener consistencia con las pautas para dispositivos IoT de la sección 5.1.2; los eventos y estados que se muestran al usuario deben ser coherentes con la arquitectura de información de la sección 5.2.
+El prototipo del nodo de sector reproduce un sector de riego a escala: una mini bomba impulsa el agua desde un recipiente, pasa por la válvula de corte y por el caudalímetro de entrada, recorre la manguera del sector y vuelve por el caudalímetro de salida. La fuga se simula abriendo una derivación entre ambos sensores. Los criterios de diseño fueron:
 
-Para documentar los circuitos se utilizará Wokwi o Cirkit Designer. En cada caso se debe incluir y explicar el diagrama correspondiente y el flujo de interacción del prototipo. El diagrama funcional que se presenta a continuación ayuda a explicar la lógica del nodo de riego, pero no sustituye el diseño físico ni el diagrama detallado del circuito.
+- **Seguridad primero:** la válvula está justo después de la bomba, para cortar todo el sector, y el nodo mantiene su último estado ante cualquier falla.
+- **Señales simples:** un LED y un buzzer, con el significado definido en la sección 5.1.2.
+- **Bajo costo:** los componentes se consiguen en el mercado local y la válvula es una llave de acuario movida por un servo.
 
-### 5.6.1. Flujo de funcionamiento del dispositivo
+Los estados que muestra el dispositivo son los mismos que ve el usuario en las aplicaciones: riego normal, posible fuga y válvula cerrada o bloqueada.
 
-| **Etapa** | **Protección del riego** | **Monitoreo de plagas** |
-|---|---|---|
-| Captura | Se obtienen lecturas de caudal en los puntos definidos para el tramo de riego y, si el diseño del nodo lo contempla, otras variables asociadas. | La cámara captura imágenes del cultivo en un punto de observación identificado. |
-| Validación local | El Edge valida la calidad de las lecturas y compara los valores conforme a reglas de persistencia y umbrales que deben configurarse y probarse. | El procesamiento de visión artificial analiza la imagen y produce una observación con la clase detectada y su nivel de confianza. |
-| Evento | Si la anomalía persiste, se genera un evento de posible fuga o condición anómala; no se presenta como fuga confirmada sin verificación. | Se genera una observación de posible plaga para que el usuario revise la evidencia y el nivel de confianza. |
-| Acción y seguridad | Según el modo configurado y las salvaguardas, el sistema puede emitir una solicitud de cierre de válvula. El dispositivo informa el resultado y conserva el estado seguro ante una falla. | La plataforma comunica la observación para su revisión; la inferencia no activa por sí sola una aplicación de pesticidas. |
-| Comunicación y trazabilidad | Los eventos, lecturas y resultados de actuación se sincronizan con la plataforma cuando hay conectividad, preservando su origen y marca de tiempo. | La imagen o referencia a la evidencia, la observación y su estado de revisión quedan asociados al punto y al momento de captura. |
+### 5.6.1. Flujo de funcionamiento del nodo de sector
 
-La reapertura de una válvula debe requerir las condiciones de autorización y verificación física definidas para el proyecto. Los umbrales, intervalos de muestreo, tiempos de persistencia, comportamiento ante pérdida de conectividad y componentes electrónicos concretos deben documentarse según el diseño y las pruebas realizadas; no se infieren únicamente de este flujo conceptual.
+<img src="../assets/cap5/diagrama-funcional-nodo.png" alt="Diagrama funcional del nodo de sector" width="100%">
 
-El siguiente esquema resume el flujo propuesto para el nodo de protección del riego: el ESP32 recibe datos de caudal de entrada y salida, presión y humedad del suelo, aplica reglas locales y puede activar una alerta sonora/visual y un actuador. Corresponde al nodo de riego; no representa el subsistema de cámara e identificación de plagas ni detalla conexiones eléctricas.
-
-<img src="../assets/cap5/diagrama-simulacion.png" alt="Esquema funcional del nodo IoT de protección de riego de AgroLeak" width="100%">
-
-*Esquema conceptual del nodo IoT de AgroLeak para monitoreo de riego y respuesta local.*
-
-El servo SG90 que aparece en el esquema debe entenderse como un actuador de demostración para el prototipo o la simulación. No equivale por sí solo a una válvula hidráulica apta para controlar el flujo de agua en campo; la selección e integración del actuador real deberá especificarse y validarse aparte.
+| Etapa | Qué hace el nodo |
+|---|---|
+| Medición | Cada 3 segundos cuenta los pulsos de los dos caudalímetros (450 pulsos por litro) y los convierte en L/min; lee la humedad del suelo en porcentaje. |
+| Envío | Envía la muestra al Edge API por WiFi y recibe la evaluación y el siguiente comando. |
+| Evaluación | El Edge confirma una fuga persistente cuando 3 muestras seguidas pierden más del 20 % del caudal de entrada. |
+| Actuación | Si llega un comando, el servo gira la llave y el nodo confirma el estado de la válvula. En modo AUTO_SAFE, si el Edge deja de responder, el nodo aplica la misma regla y cierra la válvula por su cuenta. |
+| Señalización | Con una fuga sospechada o la válvula bloqueada, el LED se enciende y el buzzer suena cada 3 segundos. |
 
 ### 5.6.2. Diseño físico de los dispositivos IoT
 
-El diseño físico debe mostrar la disposición propuesta de los componentes y de la interfaz local de cada dispositivo, considerando la instalación y el uso en un entorno agrícola. Los indicadores, controles y estados físicos deben seguir las pautas de legibilidad, identificación y operación segura definidas en la sección 5.1.2.
+El nodo se monta sobre una base dividida en dos zonas: la zona de agua (recipiente, bomba, válvula, caudalímetros y manguera) y la zona electrónica (ESP32, protoboard, fuente y módulos), separadas para que una salpicadura no alcance la electrónica. La cámara ESP32-S3 se coloca sobre el sector, apuntando a las hojas.
 
+<img src="../assets/cap5/iot-recorrido-agua.png" alt="Recorrido del agua en el prototipo" width="100%">
+
+<img src="../assets/cap5/iot-servo-valvula.png" alt="Montaje del servo sobre la válvula de corte" width="100%">
 
 
 ### 5.6.3. Diagramas de circuito y simulación
 
-Para cada dispositivo IoT del alcance, incluir un diagrama de circuito elaborado en Wokwi o Cirkit Designer. El diagrama debe permitir identificar la placa, los sensores y actuadores considerados, sus conexiones y el flujo de interacción que se demostrará. Si se usa Wokwi para simular el circuito, la captura debe corresponder al montaje efectivamente construido y probado; esta simulación no demuestra por sí sola una instalación en campo ni la precisión de los sensores.
+El circuito se documentó en Wokwi. La simulación usa el mismo ESP32, el servo, el LED y el buzzer del prototipo; como Wokwi no incluye caudalímetros, los caudales de entrada y salida se simulan con dos potenciómetros (GPIO 32 y 35, de 0 a 20 L/min), un tercero simula la humedad del suelo (GPIO 34) y un LED azul representa la bomba (GPIO 19). Al bajar el caudal de salida por debajo del 80 % del de entrada durante tres muestras, el LED y el buzzer se activan y el servo cierra la válvula.
 
+<img src="../assets/cap5/wokwi-nodo-sector.png" alt="Simulación del nodo de sector en Wokwi" width="100%">
+
+Simulación en Wokwi: [Nodo de sector AgroLeak](https://wokwi.com/projects/482222313199538177)
+
+En el monitor serial de la simulación se pueden usar los mismos comandos del firmware (`h`, `i`, `s`) y, además, `o` para abrir la válvula y retirar el bloqueo y `c` para cerrarla.
+
+Las conexiones reales del prototipo son las siguientes:
+
+| Componente | Pin del ESP32 | Alimentación |
+|---|---|---|
+| Caudalímetro de entrada (ZJ-S201) | GPIO 27 mediante el convertidor de nivel | 5 V |
+| Caudalímetro de salida (ZJ-S201) | GPIO 26 mediante el convertidor de nivel | 5 V |
+| Sensor de humedad YL-38 (AO) | GPIO 34 | 3,3 V |
+| Servo SG90 (señal) | GPIO 18 | 5 V |
+| Bomba (módulo MOSFET) | GPIO 19 | 5 V |
+| Buzzer pasivo | GPIO 33 | 3,3 V |
+| LED rojo con resistencia de 220 Ω | GPIO 25 | — |
+
+Los pines corresponden al ESP32 DevKit; en la ESP32-S3 se usan los de la tabla del firmware (`config.h`).
+
+<img src="../assets/cap5/iot-alimentacion.png" alt="Alimentación y GND común del nodo de sector" width="100%">
+
+<img src="../assets/cap5/iot-caudalimetros.png" alt="Conexión de los caudalímetros con el convertidor de nivel" width="100%">
+
+<img src="../assets/cap5/iot-led-buzzer-humedad.png" alt="Conexión del LED, el buzzer y el sensor de humedad" width="100%">
+
+<img src="../assets/cap5/iot-bomba-mosfet.png" alt="Conexión de la bomba con el módulo MOSFET" width="100%">
